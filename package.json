@@ -1,0 +1,64 @@
+{
+  "name": "@ribeirolabs/multiplayer",
+  "version": "0.1.0",
+  "description": "Rooms for online party games on Cloudflare: codes, seats, reconnecting, clocks and saving. You write the game.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ribeirolabs/multiplayer.git"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": "./dist/index.js",
+    "./client": "./dist/client/index.js",
+    "./react": "./dist/react.js",
+    "./server": "./dist/server/index.js"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.json && tsc -p tsconfig.server.json",
+    "prepack": "pnpm build",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.server.json --noEmit && tsc -p tsconfig.test.json && tsc -p tsconfig.test-client.json",
+    "test": "WRANGLER_SEND_METRICS=false WRANGLER_SEND_ERROR_REPORTS=false CLOUDFLARE_CF_FETCH_ENABLED=false vitest run",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "peerDependencies": {
+    "@cloudflare/workers-types": ">=5",
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "@cloudflare/workers-types": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.3.0",
+    "prettier": "^3.6.0",
+    "react": "^19.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  },
+  "engines": {
+    "node": ">=22.19"
+  },
+  "packageManager": "pnpm@10.11.1+sha1.82b5e196a3201a1871fce7461b3bdf8742486168",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "workerd"
+    ]
+  }
+}

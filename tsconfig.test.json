@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.server.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "noEmit": true,
+    "types": ["@cloudflare/workers-types", "vite/types/import-meta.d.ts"]
+  },
+  "include": ["test/server.online.test.ts", "test/toy"]
+}

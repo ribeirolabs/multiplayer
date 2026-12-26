@@ -1,0 +1,30 @@
+{
+  // Only for the tests: it is never deployed
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "multiplayer-toy",
+  "main": "worker.ts",
+  "compatibility_date": "2026-12-01",
+  "send_metrics": false,
+
+  // One object per room. SQLite storage is the kind the free plan has
+  "durable_objects": {
+    "bindings": [{ "name": "ROOMS", "class_name": "ToyRoom" }],
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ToyRoom"] }],
+
+  // Per address, and friends on one Wi-Fi share one
+  "ratelimits": [
+    {
+      "name": "CREATES",
+      "namespace_id": "1001",
+      "simple": { "limit": 10, "period": 60 },
+    },
+    {
+      "name": "LOOKUPS",
+      "namespace_id": "1002",
+      "simple": { "limit": 60, "period": 60 },
+    },
+  ],
+
+  "vars": { "ALLOWED_ORIGINS": "https://one.example, https://two.example" },
+}
