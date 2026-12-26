@@ -24,7 +24,7 @@ The state lives only on the server. Devices never get it, only their views.
 ## Install
 
 ```bash
-pnpm add https://github.com/ribeirolabs/multiplayer/releases/download/v0.1.0/ribeirolabs-multiplayer-0.1.0.tgz
+pnpm add https://github.com/ribeirolabs/multiplayer/releases/download/v0.1.1/ribeirolabs-multiplayer-0.1.1.tgz
 pnpm add react react-dom
 pnpm add -D vite typescript wrangler @cloudflare/workers-types @types/react @types/react-dom
 ```
@@ -611,3 +611,7 @@ pnpm typecheck && pnpm format:check && pnpm test
 ```
 
 The tests run the real Worker on your computer.
+
+## Licence
+
+[MIT](LICENSE)
