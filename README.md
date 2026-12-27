@@ -2,11 +2,11 @@
 
 Online rooms for party games, on one Cloudflare Worker with one Durable Object for each room. You write the rules and the screens. The library keeps the players together.
 
-> Early: 0.1. Names and messages may still change between versions.
+> Early: 0.2. Names and messages may still change between versions.
 
 This guide is complete: a person or a coding agent can build a game from it without reading the source. It ships with the package, at `node_modules/@ribeirolabs/multiplayer/README.md`. The exact types are in `dist/*.d.ts` beside it.
 
-**The library does:** 4-character room codes, names and seats, one creator with a stand-in while they are gone, coming back after losing the signal, holding a dropped place for 60 seconds, people who watch, removing a player, clocks that end by themselves, saving, and limits on tries.
+**The library does:** 4-character room codes, names and seats, one creator with a stand-in while they are gone, coming back after losing the signal, holding a dropped place for 60 seconds, people who watch, removing a player, clocks that end by themselves, saving, limits on tries, and QR codes for inviting.
 
 **You do:** the rules, what each player may see, every screen and every text.
 
@@ -24,7 +24,7 @@ The state lives only on the server. Devices never get it, only their views.
 ## Install
 
 ```bash
-pnpm add https://github.com/ribeirolabs/multiplayer/releases/download/v0.1.1/ribeirolabs-multiplayer-0.1.1.tgz
+pnpm add https://github.com/ribeirolabs/multiplayer/releases/download/v0.2.0/ribeirolabs-multiplayer-0.2.0.tgz
 pnpm add react react-dom
 pnpm add -D vite typescript wrangler @cloudflare/workers-types @types/react @types/react-dom
 ```
@@ -35,8 +35,8 @@ Wrangler needs Node 22.19 or newer. If pnpm says it ignored build scripts, allow
 | --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
 | `@ribeirolabs/multiplayer`        | types `Game`, `Env`, `Seat`, `SeatEvent`, `Refusal`, `RoomInfo`, `RoomPeek`, `RoomError`; `readCode`; the room itself, for tests | anywhere             |
 | `@ribeirolabs/multiplayer/server` | `createRoomObject`, `worker`                                                                                                     | the Worker only      |
-| `@ribeirolabs/multiplayer/client` | `newRoom`, `peekRoom`, `savedName`, `connect`                                                                                    | the page             |
-| `@ribeirolabs/multiplayer/react`  | `useRoom`                                                                                                                        | the page, with React |
+| `@ribeirolabs/multiplayer/client` | `newRoom`, `peekRoom`, `savedName`, `connect`, `qrCode`                                                                          | the page             |
+| `@ribeirolabs/multiplayer/react`  | `useRoom`, `QrCode`                                                                                                              | the page, with React |
 
 ## The files to write
 
@@ -576,6 +576,22 @@ Before entering:
 - Both `error`s are `"no-room"`, `"too-many-tries"` or `"no-signal"`.
 
 Without React, `connect(options)` gives `state()`, `subscribe(listener)`, `close()` and the same functions.
+
+### Inviting with a QR code
+
+`QrCode` draws a link for another phone's camera to open. The link is yours: put the room's code in it, and read it when the page opens.
+
+```tsx
+import { QrCode } from "@ribeirolabs/multiplayer/react";
+
+const link = `${location.origin}${location.pathname}?room=${code}`;
+
+<QrCode text={link} aria-label="QR code to enter the room" className="qr" />;
+```
+
+It takes whatever an `<svg>` takes. Give it a width in CSS, at least 160 px for a link of about 60 characters. The white background includes the clear border that cameras need, so don't crop it, and keep the code much darker than the background if you change `fill`.
+
+Without React, `qrCode(text)` from `/client` gives `{ size, path }`: the `d` of a `<path>` in an `<svg>` with `viewBox="0 0 size size"`.
 
 ## Testing the rules
 

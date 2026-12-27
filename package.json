@@ -1,6 +1,6 @@
 {
   "name": "@ribeirolabs/multiplayer",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "license": "MIT",
   "description": "Rooms for online party games on Cloudflare: codes, seats, reconnecting, clocks and saving. You write the game.",
   "repository": {
@@ -45,6 +45,7 @@
     "@cloudflare/workers-types": "^5.20261217.1",
     "@types/node": "^22.0.0",
     "@types/react": "^19.3.0",
+    "jsqr": "^1.4.0",
     "prettier": "^3.6.0",
     "react": "^19.3.1",
     "typescript": "^7.0.2",
@@ -61,5 +62,8 @@
       "esbuild",
       "workerd"
     ]
+  },
+  "dependencies": {
+    "uqr": "^0.1.3"
   }
 }
