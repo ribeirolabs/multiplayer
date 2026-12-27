@@ -24,7 +24,7 @@ The state lives only on the server. Devices never get it, only their views.
 ## Install
 
 ```bash
-pnpm add https://github.com/ribeirolabs/multiplayer/releases/download/v0.2.0/ribeirolabs-multiplayer-0.2.0.tgz
+pnpm add @ribeirolabs/multiplayer
 pnpm add react react-dom
 pnpm add -D vite typescript wrangler @cloudflare/workers-types @types/react @types/react-dom
 ```
