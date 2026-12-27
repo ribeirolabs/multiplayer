@@ -1,6 +1,6 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": { "rootDir": ".", "noEmit": true },
-  "include": ["test/room.test.ts", "test/client.test.ts"],
+  "include": ["test/room.test.ts", "test/client.test.ts", "test/qr.test.ts"],
   "exclude": []
 }

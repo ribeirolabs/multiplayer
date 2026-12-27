@@ -1,4 +1,11 @@
-import { useEffect, useState, useSyncExternalStore } from "react";
+import {
+  createElement,
+  useEffect,
+  useMemo,
+  useState,
+  useSyncExternalStore,
+  type ComponentProps,
+} from "react";
 import {
   connect,
   CONNECTING,
@@ -6,6 +13,7 @@ import {
   type ConnectOptions,
   type RoomState,
 } from "./client/connection.js";
+import { qrCode } from "./client/qr.js";
 
 export type UseRoom<View, Action> = RoomState<View> &
   Pick<Connection<View, Action>, "send" | "remove" | "leave" | "retry">;
@@ -41,4 +49,26 @@ export function useRoom<View, Action>({
   const state = useSyncExternalStore(connection.subscribe, connection.state);
   const { send, remove, leave, retry } = connection;
   return { ...state, send, remove, leave, retry };
+}
+
+export type QrCodeProps = Omit<ComponentProps<"svg">, "children"> & {
+  /** What the camera reads: the room's link. */
+  text: string;
+};
+
+/** A QR code. Anything else an `<svg>` takes works too, such as `className`. */
+export function QrCode({ text, style, ...svg }: QrCodeProps) {
+  const { size, path } = useMemo(() => qrCode(text), [text]);
+  return createElement(
+    "svg",
+    {
+      role: "img",
+      shapeRendering: "crispEdges",
+      ...svg,
+      viewBox: `0 0 ${size} ${size}`,
+      // Cameras need dark on light, also in a dark page.
+      style: { background: "#fff", ...style },
+    },
+    createElement("path", { d: path }),
+  );
 }
