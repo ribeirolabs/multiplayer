@@ -628,7 +628,7 @@ pnpm typecheck && pnpm format:check && pnpm test
 
 The tests run the real Worker on your computer.
 
-To release, raise `version` in `package.json` and push to `main`: GitHub makes the release by itself. Then run `npm publish`.
+To release, raise `version` in `package.json` and push to `main`: GitHub runs the tests, publishes to npm and makes the release by itself.
 
 ## Licence
 
