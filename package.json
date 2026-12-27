@@ -1,6 +1,6 @@
 {
   "name": "@ribeirolabs/multiplayer",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "license": "MIT",
   "description": "Rooms for online party games on Cloudflare: codes, seats, reconnecting, clocks and saving. You write the game.",
   "repository": {
